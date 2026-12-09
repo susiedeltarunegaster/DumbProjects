@@ -39,7 +39,7 @@ struct decimalnumber {
     BigNum& whole() {
         return wholenumber;
     }
-    decimalnumber& multwithonly(const uint32_t limbamnt, decimalnumber n) {
+    decimalnumber& multwithonly(const uint32_t limbamnt, decimalnumber n) {//LOUD INCORRECT BUZZER
        
       
         int64_t padder = (int64_t)std::max(n.decimals.getmaxfilledlimb(), decimals.getmaxfilledlimb()) + 1 - (int64_t)limbamnt;
@@ -95,7 +95,7 @@ struct decimalnumber {
 
         return *this;
     }
-    decimalnumber multwithBN(const uint32_t limbamnt, BigNum& n) { 
+    decimalnumber multwithBN(const uint32_t limbamnt, BigNum& n) { //LOUD INCORRECT BUZZER
         decimalnumber copy = *this;
         
         if (decimals.getmaxfilledlimb() == -1) {
@@ -143,12 +143,7 @@ struct decimalnumber {
 
             copy.decimals = decimalpart;
 
-            std::cout << "M_dec=" << DecimalShrunk.getmaxfilledlimb()
-                << " M_n=" << n.getmaxfilledlimb()
-                << " M_prod=" << decimalpart.getmaxfilledlimb()  // ← should be 530, not 529
-                << " reconstruct=" << reconstruct
-                << " New=" << New.getmaxfilledlimb()
-                 << "\n";
+
 
             
             
