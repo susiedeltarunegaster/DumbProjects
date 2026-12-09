@@ -4,8 +4,10 @@
 
 #include "BigUtil.h"
 #include "NTT.h"
-//more than 32744 limbs dont work!
-//No division algorithm yet :u
+//DIVISION IS A CRAWL UNU
+//BUT IT WORKS!!!
+
+
 using int128_t = std::_Unsigned128;
 
 
@@ -19,7 +21,7 @@ uint64_t winv = modexp(w, P - 2, P);
 uint64_t ninv = modexp(n, P - 2, P);
 
 
-uint64_t nbitlarger = 16384 << 1; // up to 4096 operands.
+uint64_t nbitlarger = 16384 << 1; 
 uint64_t wbitlarger = modexp(3, (P - 1) / nbitlarger, P);
 uint64_t winvbitlarger = modexp(wbitlarger, P - 2, P);
 uint64_t ninvbitlarger = modexp(nbitlarger, P - 2, P);
@@ -27,7 +29,7 @@ uint64_t w2bitlarger = modexp(3, (P2 - 1) / nbitlarger, P2);
 uint64_t w2invbitlarger = modexp(w2bitlarger, P2 - 2, P2);
 uint64_t n2invbitlarger = modexp(nbitlarger, P2 - 2, P2);
 
-uint64_t nLarger = 16384 << 2; // up to 8096 operands.
+uint64_t nLarger = 16384 << 2; 
 uint64_t wLarger = modexp(3, (P - 1) / nLarger, P);
 uint64_t winvLarger = modexp(wLarger, P - 2, P);
 uint64_t ninvLarger = modexp(nLarger, P - 2, P);
@@ -43,21 +45,21 @@ uint64_t w2almost = modexp(3, (P2 - 1) / nalmost, P2);
 uint64_t w2invalmost = modexp(w2almost, P2 - 2, P2);
 uint64_t n2invalmost = modexp(nalmost, P2 - 2, P2);
 
-uint64_t nMAX = 16384 << 4; // up to 32389 operands. I wont need any of this but yeah its fun to try.
+uint64_t nMAX = 16384 << 4;
 uint64_t wMAX = modexp(3, (P - 1) / nMAX, P);
 uint64_t winvMAX = modexp(wMAX, P - 2, P);
 uint64_t ninvMAX = modexp(nMAX, P - 2, P);
 uint64_t w2MAX = modexp(3, (P2 - 1) / nMAX, P2);
 uint64_t w2invMAX = modexp(w2MAX, P2 - 2, P2);
 uint64_t n2invMAX = modexp(nMAX, P2 - 2, P2);
-uint64_t npastMAX = 16384 << 5; // up to 32389 operands. I wont need any of this but yeah its fun to try.
+uint64_t npastMAX = 16384 << 5; 
 uint64_t wpastMAX = modexp(3, (P - 1) / npastMAX, P);
 uint64_t winvpastMAX = modexp(wpastMAX, P - 2, P);
 uint64_t ninvpastMAX = modexp(npastMAX, P - 2, P);
 uint64_t w2pastMAX = modexp(3, (P2 - 1) / npastMAX, P2);
 uint64_t w2invpastMAX = modexp(w2pastMAX, P2 - 2, P2);
 uint64_t n2invpastMAX = modexp(npastMAX, P2 - 2, P2);
-uint64_t nwhy = 16384 << 6; // up to 32389 operands. I wont need any of this but yeah its fun to try.
+uint64_t nwhy = 16384 << 6; 
 uint64_t wwhy = modexp(3, (P - 1) / nwhy, P);
 uint64_t winvwhy = modexp(wwhy, P - 2, P);
 uint64_t ninvwhy = modexp(nwhy, P - 2, P);
